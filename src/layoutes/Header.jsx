@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="top mb-2">
       <div className="navbar navbar-expand-lg  py-1 px-4 border-bottom bg-white head">
@@ -15,7 +18,10 @@ function Header() {
               YaariStay
             </Link>
           </span>
-          <div className="navbar-nav text-dark fw-semibold d-flex align-items-center gap-3 navigations ">
+          <div
+            className={`navbar-nav text-dark fw-semibold d-flex align-items-center gap-3 navigations ${menuOpen ? "active" : ""}`}
+            onClick={() => setMenuOpen(false)}
+          >
             <Link to="/" className="nav-item nav-link  nav-text ">
               Home
             </Link>
@@ -49,7 +55,7 @@ function Header() {
               </Link>
             </span>
           </div>
-          <div className="toggle-menu">
+          <div className="toggle-menu" onClick={() => setMenuOpen(!menuOpen)}>
             <i className="fa-solid fa-list icon"></i>
           </div>
         </div>
