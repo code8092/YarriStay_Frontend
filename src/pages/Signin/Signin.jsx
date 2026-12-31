@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -23,7 +24,7 @@ function Signin() {
     evt.preventDefault();
 
     try {
-      const apiResponse = await fetch(`${API_URL}/customer`, {
+      const apiResponse = await apiFetch(`${API_URL}/customer`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

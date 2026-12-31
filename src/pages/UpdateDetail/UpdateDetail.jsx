@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -16,7 +17,7 @@ function UpdateDetail() {
       let ownerToken = localStorage.getItem("owner_token");
       // let ownerId = localStorage.getItem("owner_id");
 
-      const apiResponse = await fetch(
+      const apiResponse = await apiFetch(
         `${API_URL}/properties/${id}`,
         {
           method: "GET",
@@ -50,7 +51,7 @@ function UpdateDetail() {
       let ownerToken = localStorage.getItem("owner_token");
       // let ownerId = localStorage.getItem("owner_id");
 
-      const apiResponse = await fetch(
+      const apiResponse = await apiFetch(
         `${API_URL}/properties/update/${id}`,
         {
           method: "PUT",

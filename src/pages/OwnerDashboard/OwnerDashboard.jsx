@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -11,7 +12,7 @@ function OwnerDashboard() {
       let ownerToken = localStorage.getItem("owner_token");
       // let ownerId = localStorage.getItem("owner_id");
 
-      const apiResponse = await fetch(`${API_URL}/properties`, {
+      const apiResponse = await apiFetch(`${API_URL}/Owner/${localStorage.getItem("owner_id")}/properties`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -39,8 +40,8 @@ function OwnerDashboard() {
       let ownerToken = localStorage.getItem("owner_token");
       // let ownerId = localStorage.getItem("owner_id");
 
-      const apiResponse = await fetch(
-        `${API_URL}/Owner/properties/${id}`,
+      const apiResponse = await apiFetch(
+        `${API_URL}/Owner/${localStorage.getItem("owner_id")}/properties/${id}`,
         {
           method: "DELETE",
           headers: {

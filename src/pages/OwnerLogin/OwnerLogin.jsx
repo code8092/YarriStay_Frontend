@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -18,7 +19,7 @@ function OwnerLogin() {
     evt.preventDefault();
 
     try {
-      const apiResponse = await fetch(`${API_URL}/login`, {
+      const apiResponse = await apiFetch(`${API_URL}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -27,7 +28,9 @@ function OwnerLogin() {
       });
       const apiData = await apiResponse.json();
 
-      if (apiData.status == 200) {
+      if (apiData.status == 200 && apiData.body.role !== "OWNER") {
+        setFormError({ email: "This is not a owner account" });
+      } else if (apiData.status == 200) {
         console.log(apiData);
         localStorage.setItem("owner_token", apiData?.body?.token);
         localStorage.setItem("owner_id", apiData?.body?.id);

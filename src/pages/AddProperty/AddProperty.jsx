@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -38,7 +39,7 @@ function AddProperty() {
       let ownerToken = localStorage.getItem("owner_token");
       let ownerId = localStorage.getItem("owner_id");
 
-      const apiResponse = await fetch(`${API_URL}/Owner/property`, {
+      const apiResponse = await apiFetch(`${API_URL}/Owner/${ownerId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,7 +47,7 @@ function AddProperty() {
         },
         body: JSON.stringify({
           ...formData,
-          id: ownerId,
+          ownerId: Number(ownerId),
           images: [formData.images1, formData.images2, formData.images3],
         }),
       });

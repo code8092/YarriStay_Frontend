@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -23,16 +24,17 @@ function UpdateownerDetail() {
     evt.preventDefault();
 
     try {
-      const apiResponse = await fetch(`${API_URL}/Owner`, {
-        method: "POST",
+      const apiResponse = await apiFetch(`${API_URL}/Owner/${localStorage.getItem("owner_id")}`, {
+        method: "PUT",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("owner_token")}`,
         },
         body: JSON.stringify(formData),
       });
       const apiData = await apiResponse.json();
 
-      if (apiData.status == 201) {
+      if (apiData.status == 200) {
         setFormError({
           name: "",
           gender: "",

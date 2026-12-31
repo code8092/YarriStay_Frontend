@@ -1,3 +1,4 @@
+import { apiFetch } from "../../api";
 import { API_URL } from "../../config";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -13,7 +14,7 @@ function OwnerPropertyDetails() {
       let customerToken = localStorage.getItem("customer_token");
       // let customerId = localStorage.getItem("customer_id");
 
-      const apiResponse = await fetch(
+      const apiResponse = await apiFetch(
         `${API_URL}/properties/${id}`,
         {
           method: "GET",
